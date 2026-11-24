@@ -358,7 +358,7 @@
           "stars": 0,
           "forks": 0,
           "created": "2026-10-19T22:13:52Z",
-          "pushed": "2026-11-23T07:40:34Z",
+          "pushed": "2026-11-24T09:55:33Z",
           "branch": "main",
           "release": null,
           "readme": true,
@@ -991,6 +991,29 @@
       "icon": "spark",
       "projects": [
         {
+          "name": "roost",
+          "title": "roost",
+          "tagline": "Your Windows PC, from any browser: screen, sound, mouse and keyboard.",
+          "description": "Your Windows PC, from any browser: screen, sound, mouse and keyboard.",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/roost",
+          "live": "https://faarisaahmed.github.io/roost/",
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "JavaScript",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-11-23T22:16:48Z",
+          "pushed": "2026-11-24T12:18:06Z",
+          "branch": "main",
+          "release": {
+            "tag": "v0.1.0",
+            "url": "https://github.com/faarisaahmed/roost/releases/tag/v0.1.0"
+          },
+          "readme": true,
+          "shot": "/assets/shots/roost.webp"
+        },
+        {
           "name": "skong-dlc-wait",
           "title": "skong-dlc-wait",
           "tagline": "Is Silksong: Sea of Sorrow out? A themed tracker watching Team Cherry's blog, Steam & YouTube.",
@@ -1004,7 +1027,7 @@
           "stars": 0,
           "forks": 0,
           "created": "2026-11-18T23:36:00Z",
-          "pushed": "2026-11-23T01:59:56Z",
+          "pushed": "2026-11-24T06:06:06Z",
           "branch": "main",
           "release": null,
           "readme": true,
