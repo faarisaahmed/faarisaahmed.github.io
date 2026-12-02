@@ -991,6 +991,52 @@
       "icon": "spark",
       "projects": [
         {
+          "name": "dragon-flight-ue5",
+          "title": "dragon-flight-ue5",
+          "tagline": "Realistic dragon flight sim — Unreal Engine 5 remake of dragon-flying-sim",
+          "description": "Realistic dragon flight sim — Unreal Engine 5 remake of dragon-flying-sim",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/dragon-flight-ue5",
+          "live": null,
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "C++",
+          "stars": 1,
+          "forks": 0,
+          "created": "2026-11-03T01:18:04Z",
+          "pushed": "2026-12-02T02:22:01Z",
+          "branch": "main",
+          "release": {
+            "tag": "game-assets-v2",
+            "url": "https://github.com/faarisaahmed/dragon-flight-ue5/releases/tag/game-assets-v2"
+          },
+          "readme": true,
+          "shot": null
+        },
+        {
+          "name": "farplay",
+          "title": "farplay",
+          "tagline": "Your Switch, anywhere: play your docked Nintendo Switch from your phone or laptop (Mac + capture card + Raspberry Pi)",
+          "description": "Your Switch, anywhere: play your docked Nintendo Switch from your phone or laptop (Mac + capture card + Raspberry Pi)",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/farplay",
+          "live": "https://faarisaahmed.github.io/farplay/",
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "JavaScript",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-12-01T23:35:03Z",
+          "pushed": "2026-12-02T02:02:01Z",
+          "branch": "main",
+          "release": {
+            "tag": "v0.1.0",
+            "url": "https://github.com/faarisaahmed/farplay/releases/tag/v0.1.0"
+          },
+          "readme": true,
+          "shot": "/assets/shots/farplay.webp"
+        },
+        {
           "name": "airdrop-re",
           "title": "airdrop-re",
           "tagline": "Independent, open-source implementation of the AirDrop protocol: receive from and send to iPhones from your Mac's terminal.",
@@ -1109,29 +1155,6 @@
           "release": {
             "tag": "v1.0.1",
             "url": "https://github.com/faarisaahmed/sideport/releases/tag/v1.0.1"
-          },
-          "readme": true,
-          "shot": null
-        },
-        {
-          "name": "dragon-flight-ue5",
-          "title": "dragon-flight-ue5",
-          "tagline": "Realistic dragon flight sim — Unreal Engine 5 remake of dragon-flying-sim",
-          "description": "Realistic dragon flight sim — Unreal Engine 5 remake of dragon-flying-sim",
-          "tags": [],
-          "url": "https://github.com/faarisaahmed/dragon-flight-ue5",
-          "live": null,
-          "liveLabel": "Live site",
-          "links": [],
-          "language": "C++",
-          "stars": 1,
-          "forks": 0,
-          "created": "2026-11-03T01:18:04Z",
-          "pushed": "2026-11-11T03:57:25Z",
-          "branch": "main",
-          "release": {
-            "tag": "game-assets-v2",
-            "url": "https://github.com/faarisaahmed/dragon-flight-ue5/releases/tag/game-assets-v2"
           },
           "readme": true,
           "shot": null
