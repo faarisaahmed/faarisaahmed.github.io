@@ -323,7 +323,7 @@
           "name": "Alternative-NewTab",
           "title": "Alternative New Tab",
           "tagline": "A nicer, customizable new tab page for your browser",
-          "description": "A nicer customizable newtab for your browser",
+          "description": "A minimal, customizable Chrome new tab page with draggable glass widgets and your own wallpaper. No dependencies, no tracking.",
           "tags": [
             "Productivity"
           ],
@@ -331,11 +331,11 @@
           "live": "https://faarisaahmed.github.io/Alternative-NewTab/",
           "liveLabel": "Live site",
           "links": [],
-          "language": "HTML",
+          "language": "JavaScript",
           "stars": 1,
           "forks": 0,
           "created": "2026-07-04T23:42:41Z",
-          "pushed": "2026-07-04T23:47:20Z",
+          "pushed": "2026-12-06T03:51:22Z",
           "branch": "main",
           "release": null,
           "readme": true,
@@ -991,6 +991,29 @@
       "icon": "spark",
       "projects": [
         {
+          "name": "sister-of-the-void",
+          "title": "sister-of-the-void",
+          "tagline": "Sister of the Void: a void crest for Hollow Knight: Silksong (BepInEx mod)",
+          "description": "Sister of the Void: a void crest for Hollow Knight: Silksong (BepInEx mod)",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/sister-of-the-void",
+          "live": null,
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "C#",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-12-02T12:00:25Z",
+          "pushed": "2026-12-05T22:14:22Z",
+          "branch": "main",
+          "release": {
+            "tag": "v0.4.1",
+            "url": "https://github.com/faarisaahmed/sister-of-the-void/releases/tag/v0.4.1"
+          },
+          "readme": true,
+          "shot": null
+        },
+        {
           "name": "silksong-ios-port",
           "title": "silksong-ios-port",
           "tagline": "Turn your PC copy of Hollow Knight: Silksong into a sideloadable iOS app, with BepInEx mods built in",
@@ -1093,6 +1116,26 @@
             "tag": "game-assets-v2",
             "url": "https://github.com/faarisaahmed/dragon-flight-ue5/releases/tag/game-assets-v2"
           },
+          "readme": true,
+          "shot": null
+        },
+        {
+          "name": "garageband-cli",
+          "title": "garageband-cli",
+          "tagline": "Make GarageBand music from the command line: write songs as text, render them with GarageBand's own instruments, and open them in GarageBand.",
+          "description": "Make GarageBand music from the command line: write songs as text, render them with GarageBand's own instruments, and open them in GarageBand.",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/garageband-cli",
+          "live": null,
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "Python",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-12-03T01:15:48Z",
+          "pushed": "2026-12-03T01:47:30Z",
+          "branch": "main",
+          "release": null,
           "readme": true,
           "shot": null
         },
