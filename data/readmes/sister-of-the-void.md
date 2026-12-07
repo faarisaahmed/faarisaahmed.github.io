@@ -163,9 +163,8 @@ tendrils are not black-thread attacks and are not affected.)
 
 **Void-fed.** A finished bind charges her: six needle hits or ten seconds,
 whichever runs out first. Fed, she swings 12% faster, reaches 10% further, and
-hits harder. In the HUD the coils round the spool turn black, a little void
-shows behind each full mask and motes drift up past them, fading as the charge
-runs down.
+hits harder. In the HUD the coils round the spool turn to void and tendrils
+take hold of her masks - see The HUD.
 
 **A needle turned on the void.** Needle damage, as a multiplier:
 
@@ -192,6 +191,39 @@ plain frame. While this crest is on, the plain frame is kept from drawing and
 the crest's own is drawn exactly over it: thorned void coils clutching the
 spool (`tools/make_hud_frame.py`, built on the game's own spool and spike so
 it lines up pixel for pixel). The bind light, silk and masks are the game's.
+
+**Void-fed.** The frame carries the crest's state, as the Wanderer's harp
+strings and the Hunter's crescent do. The vanilla precedent for something
+taking hold of the HUD is the Witch crest's curse, where a thick root winds
+round the spool and creeps out from behind each mask (`HUD_Frame_Cursed`,
+`HUD_health_cursed_full`). This is the same idea in void:
+
+- the coils round the spool turn pitch black;
+- thick, thorned, pitch-black tendrils creep out from behind every full mask,
+  hug its edge, hook a claw over onto its face and keep shifting their grip
+  (`tools/make_hud_masks.py`: three arrangements, six frames of creeping out
+  and a twelve-frame loop, cut to the silhouette of the game's own mask sprite
+  so they pass behind it);
+- each held mask keeps its own colour, with a soft dark glow gathered round
+  it (its own silhouette, blurred out, in black);
+- beads of void hang about the held masks, thinning as the charge is spent.
+
+Black cannot be seen against the dark the HUD usually sits over, and the
+game does not solve that with an outline. Its own void - Lost Lace's tendrils
+(`Lost Lace Ground Tendril`, atlas `abyss_last_dive`) - is flat black with a
+thin dark-grey sheen just inside one edge, and is seen because a soft grey
+light is laid behind it: the sprite `light_effect_v02` from the `core_glows`
+atlas, as `bg_light` and `haze2` in the tendril prefabs. Its shade particles
+(`Particle_Shade`) are plain black dots. The HUD already uses that same glow
+sprite, stretched behind the masks when lifeblood overflows. So while she is
+void-fed this does the same: that sprite, grey, behind the spool and drawn
+out along the row of held masks, in the game's screen blend so it lightens a
+dark screen and leaves a bright one alone. The tendrils and beads carry no
+rim of their own.
+
+When the charge runs out the tendrils draw back and the haze fades; a mask
+that is lost drops its tendrils with it. Something worn over a mask, like the
+Fractured Mask's skull, sits on top of the tendrils holding the mask beneath.
 
 ### How it attaches
 
@@ -388,6 +420,7 @@ Needs the .NET SDK. `Directory.Build.props` points at the game; override it with
 ```sh
 python3 tools/make_crest_art.py          # regenerate assets/ (needs pillow, numpy, scipy)
 python3 tools/make_hud_frame.py          # the HUD frame (reads the game's HUD atlas)
+python3 tools/make_hud_masks.py          # the tendrils on the masks (same atlas)
 python3 tools/make_sister_skin.py        # the skin pack, into <game>/Packs/VoidSister (a built copy is in skin/)
 python3 tools/make_void_fx.py "<.../Hollow Knight_Data>"   # the tendril sheets (needs UnityPy and Hollow Knight)
 dotnet build SisterOfTheVoid -c Release  # builds and copies into BepInEx/plugins/
@@ -417,6 +450,8 @@ so editing the art only needs the generator re-run, not a rebuild.
 | `Swing / VoidDashAttack`, `DashRise`, `DashCarry`, `DashFollowWindow`, `DashRecoil`, `DashRecoilLift` | `true`, `0.5`, `40`, `0.3`, `1`, `0.25` | The crest's own sprint attack: on/off (next launch), how high against the Reaper's, how fast forward, how long the dive is on offer, and how hard she is thrown back off the enemy before it and how much height that gives her. |
 | `Swing / SwingTime`, `SwingRecovery`, `SwingCooldown`, `SlashLength`, `SlashWidth` | `0.31`, `0.11`, `0.36`, `1.09`, `0.86` | The needle swings: how long one lasts, how long she is held after it, the time between swings, and the slashes' reach and width against the Hunter's. Applies on next launch. |
 | `Visuals / HudFrame` | `true` | The crest's HUD frame and fed-state effects. |
+| `Visuals / HudHaze` | `0.7` | How bright the soft haze behind the HUD's void is while void-fed. It is what lets black be seen on a dark screen; `0` removes it. |
+| `Visuals / HudMaskGlow` | `0.7` | How strong the soft dark glow round each held mask is while void-fed; `0` removes it. |
 | `Debug / ForceEquip`, `LiveConfig`, `LogSlashes`, `ShowHitboxes`, `Mute`, `Command` | off | Testing aids: equip without a bench, re-read config while running, log attacks, outline hitboxes, hold volume at zero, and one-shot commands (`silk`, `hurt N`, `god`, `goto <scene> <gate>`, `summon`, `enemies`, `fed [N]`, `absorb [dist]`, `thread`, `hud`, `fsm <name>`, `charge`). |
 | `Skin / SkinPackId` | `faaris/VoidSister` | Which Stitchwork pack `skin.txt` applies to, as `author/name` from its `pack.json`. |
 

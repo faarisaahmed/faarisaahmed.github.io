@@ -335,7 +335,7 @@
           "stars": 1,
           "forks": 0,
           "created": "2026-07-04T23:42:41Z",
-          "pushed": "2026-12-06T03:51:22Z",
+          "pushed": "2026-12-06T22:45:11Z",
           "branch": "main",
           "release": null,
           "readme": true,
@@ -381,7 +381,7 @@
           "stars": 3,
           "forks": 1,
           "created": "2026-10-24T19:57:47Z",
-          "pushed": "2026-12-04T02:18:25Z",
+          "pushed": "2026-12-07T01:06:02Z",
           "branch": "main",
           "release": null,
           "readme": true,
@@ -1004,11 +1004,11 @@
           "stars": 0,
           "forks": 0,
           "created": "2026-12-02T12:00:25Z",
-          "pushed": "2026-12-05T22:14:22Z",
+          "pushed": "2026-12-07T00:17:52Z",
           "branch": "main",
           "release": {
-            "tag": "v0.4.1",
-            "url": "https://github.com/faarisaahmed/sister-of-the-void/releases/tag/v0.4.1"
+            "tag": "v0.5.4",
+            "url": "https://github.com/faarisaahmed/sister-of-the-void/releases/tag/v0.5.4"
           },
           "readme": true,
           "shot": null
