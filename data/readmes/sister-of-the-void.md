@@ -2,8 +2,8 @@
 
 A Hollow Knight: Silksong mod that adds one crest, **Sister of the Void**: a
 crest for the black-threaded world of Act 3. Hornet's needle throws void
-tendrils instead of the white slash, her bind drinks the void out of
-black-threaded enemies' attacks, and while the crest is on she wears a void
+tendrils instead of the white slash, her bind cannot be hurt by the
+black-threaded and leaves void on her masks, and while the crest is on she wears a void
 skin modelled on Lost Lace.
 
 ![Sister of the Void](screenshots/Sister%20of%20the%20Void%20-%20showcase.png)
@@ -42,21 +42,22 @@ Team Cherry.
 
 ## The crest
 
-Nine sockets: the silk skill in the eye at the centre, red at crown and tail (the
-up and down attack bindings), three blue down the left flank and three yellow down
-the right. Each is nested in a part of the creature rather than spaced on a ring.
+Seven sockets and no red ones: the Silk Skill in the ring at the centre, three
+blue down the left and three yellow down the right. Each tool sits in the curl
+of one of the emblem's tendrils, with room round it - neighbours are 1.73 world
+units apart or more, where the vanilla crests that pack theirs closest (the
+Shaman, the Architect) keep them 1.55.
 
 ```
-                 ( R )          crown, between the horns
+     (B)                 (Y)
 
-     (B)                 (Y)    shoulder coils
+   (B)     ( skill )      (Y)
 
-   (B)     ( skill )      (Y)   mantle crooks / the eye
-
-     (B)                 (Y)    hip coils
-
-                 ( R )          tail
+       (B)             (Y)
 ```
+
+A save from when the crest had nine sockets keeps its blue, yellow and skill
+tools where they were; whatever sat in the two red sockets is taken off.
 
 It plays like no vanilla crest. The crest is built from a copy of the Hunter's,
 which is where the needle's damage and Hornet's abilities come from, but
@@ -69,7 +70,7 @@ every attack is its own:
 | down attack | a fan of whips that carries her | a diagonal dive |
 | sprint attack | rising slash, then a dive if it hit | a lunge |
 | charged attack | 7.5 unit reach, 3 x 16 | two sweeps, 2 x 29 |
-| bind | slower, drinks void, leaves her void-fed | plain |
+| bind | slower, void hits take no masks during it, leaves her void-fed | plain |
 
 ## How it works
 
@@ -86,65 +87,33 @@ Only a crest at the bottom of an upgrade chain is ever cloned — `Instantiate` 
 of whatever the source crest upgraded from, and make that predecessor hide itself.
 
 **The art** is generated, not drawn: `tools/make_crest_art.py` renders the three
-sprites a crest needs. Vanilla crest art (measured off `atlases_assets_assets`) is
-authored at 100 pixels per world unit with a centred pivot, in pure white
-`#FFFFFF` outline over flat grey `#848484` interior detail, with the interior of
-each shape left transparent — so the generator draws to the same spec and the
-sockets land exactly on the `SlotInfo` coordinates the plugin registers.
+sprites a crest needs. Vanilla crest art (measured off the `crest` sprite atlas)
+is authored at 100 pixels per world unit with a centred pivot, in thin white
+linework (3-4 px) over flat grey `#848484` detail, transparent inside. This one
+keeps those lines and fills what they enclose with the void's black.
 
-The design is a void mask. A mandorla eye holds the silk skill socket, ringed at
-its heart and fanged above and below; a crown of horns rises off it under a second
-smaller eye; coiled tendrils swirl at the shoulders and hips; broad mantles sweep
-down each flank; barbed prongs drop from the chin. Interior spaces carry silk
-webbing — radial threads with sagging spiral threads strung between them, clipped
-to the inside of the shapes.
+The emblem is a ring of void round the Silk Skill with six tendrils thrown out
+of it. Each runs out past a tool and hooks round it, thinning to a point that
+lets go and curls away; `hook` draws one, keeping its *inner* edge on a circle
+round the tool, so the clear space is the same all the way round however thick
+the tendril is there. A spike stands off the top of the ring, one drips off the
+bottom, and drops fall from it. Corners where two tendrils meet are filled in
+(a morphological close), which is what makes them read as growing out of one
+body. One edge of everything carries the thin grey sheen the void has
+everywhere else in the mod, and behind the whole emblem is a faint pale light -
+the only way black can be seen on the inventory's dark backdrop, and how the
+game shows its own void.
 
-Everything is drawn from one primitive: a `barb`, a spike that tapers to nothing
-as it curves. `frond` sweeps barbs along a spine, `swirl` runs a spine down a
-logarithmic spiral, and `mandorla` closes two arcs into a point at each end. A
-ribbon starts with a flat end cap, so any form that floats free rather than
-growing out of another one tapers at *both* ends — otherwise its root reads as an
-edge that simply stops.
+Every run checks that each tool keeps its clear space and prints the socket
+table; `assets/crest_meta.json` records it, and `VoidCrest.Layout` has to agree.
 
-The design is drawn large and scaled down at the end, which keeps every
-proportion while landing on vanilla's size: the shipped sprite is 605 px against
-Witch's 613. Stroke weights are quoted as they should look in the *shipped*
-sprite and divided back out by `FINAL_SCALE`, so resizing the design never
-changes the line weight. Sockets scale by a slightly larger `SLOT_SCALE`, since
-the tool icons are a fixed size on screen and shrinking the crest would
-otherwise crowd them.
-
-Three things keep it from reading as a diagram rather than an emblem:
-
-- **Sockets are nested in pockets, not spaced on a ring.** Each one sits in a
-  part of the creature — the crown, a shoulder coil, the crook of a mantle, a hip
-  coil, the tail — so their distances from centre are deliberately uneven. Vanilla
-  draws no ring around a socket either: on the Reaper crest the tool icons simply
-  sit in open space.
-- **Barbs point away from the pockets.** `frond` takes an `away` point and picks
-  each barb's edge from it, so a coil's barbs are thrown outward however the
-  spiral happens to wind, instead of growing into the socket it wraps.
-- **The centre is dense.** Vanilla crests fill their middles with ornament and
-  radiate from there.
-- **Grey is veining, not an outline echo.** Tracing the outline in grey just
-  reads as the shape being filled in. Instead every spine is recorded as it is
-  drawn and restruck as a thin centre line, with the silk threads crossing it —
-  which is how the Hunter crest carries grey through its wings.
-
-Because the sockets live in negative space, their exact spots depend on the
-artwork. `solve_slots` searches the finished render for the roomiest point of
-each pocket and uses that, so the art can be retuned without hand-chasing nine
-coordinates; only the right half is searched and the result mirrored, keeping the
-layout symmetric.
-
-Two things are then checked every run, because neither is visible by eye. The
-distance from each socket to the nearest ink, since a barb can grow into a
-pocket — the in-game tool icons are about 0.38 world units in radius. And the
-sprite XOR-ed against its own mirror: flipping a spiral needs both its start
-angle and its winding reversed, and getting only one still looks like a plausible
-coil. Both are reported; `STRICT=1` makes them fail the run.
-`assets/crest_meta.json` records the solved coordinates, and `VoidCrest.Layout`
-has to agree with it.
+**It is alive.** On the Crest screen thin wisps of void stand off the emblem
+and drift (`VoidCrestLife.cs`): two rising out of the ring and one off the far
+side of each tendril, drawn behind the emblem as strips of mesh the way the
+charged attack's tendrils are, stepped twelve times a second like hand-drawn
+frames. They take the emblem's colour and fade with it, so they go when the
+game dims or hides the crest. `Visuals / CrestLife` turns them off and
+`CrestLifeSway` sets how much they move.
 
 ## The rules
 
@@ -154,17 +123,24 @@ It is a crest for fighting the void, and every rule leans that way.
 masks whatever they were before. With the crest on they cost what they would
 have un-threaded.
 
-**Drinking the void.** Her bind heals the usual three masks but takes a
-quarter longer. While it lasts, any black-threaded enemy's void attack that is
-out near her - or comes out - is taken apart: it breaks up into motes, which
-rise, gather, and run to the silk spool in the HUD. The spool fills as they
-arrive, half a spool in all, once per bind. (Lost Lace and the Abyss's own
-tendrils are not black-thread attacks and are not affected.)
+**Bound against the void.** Her bind heals the usual three masks but takes a
+quarter longer. While it lasts, a black-threaded enemy's hit takes no masks
+from her. It still lands: the bind is broken and the silk is gone, exactly as
+if she had been hurt. Lost Lace and Lost Garmond are void through and
+through, not threaded, and their hits are not held off.
 
-**Void-fed.** A finished bind charges her: six needle hits or ten seconds,
-whichever runs out first. Fed, she swings 12% faster, reaches 10% further, and
-hits harder. In the HUD the coils round the spool turn to void and tendrils
-take hold of her masks - see The HUD.
+**Void-fed.** A finished bind leaves void on every mask she has, and each
+mask's void is one needle hit: five on a new save, ten with every mask. It
+goes three ways. A needle hit that lands spends one. Every mask she loses
+costs one. And left alone the void lets go of one mask every two seconds,
+counted from when the last one went - so a hit, or a blow taken, starts the
+clock again for the next. Lifeblood masks hold none. With the Multibinder each
+mask holds for 2.7 seconds instead of 2, the same third the game gives the
+Beast and the Witch for it (and its fourth healed mask is a fourth hit).
+Fed, she swings 12% faster, reaches 10% further, and hits harder. In the HUD
+the coils round the spool turn to void and tendrils take hold of the masks
+that still hold it; the last of them draws its tendrils back as its time runs
+out - see The HUD. The masks are the count, and that one is the clock.
 
 **A needle turned on the void.** Needle damage, as a multiplier:
 
@@ -174,11 +150,10 @@ take hold of her masks - see The HUD.
 | ordinary enemy, not threaded | 0.9 | 1.1 |
 | bosses and anything the thread cannot take | 1.0 | 1.1 |
 
-Measured in-game: bind 1.27s at vanilla speed, 1.58s with the crest; a
-21-damage needle did 26 to a target on each of six fed hits and then stopped;
-fed reach 3.63 -> 3.99; the charge also lapsed by itself after ten seconds.
-The absorb has only been run with a simulated attack (`absorb` below), not yet
-against a real black-threaded enemy.
+Measured in-game: bind 1.27s at vanilla speed, 1.58s with the crest; a bind
+from six masks to nine left nine hits, which lapsed one every two seconds
+when nothing was struck; a 21-damage needle did 23 to an ordinary target on a
+fed hit, and each hit took one off the count; fed reach 3.63 -> 3.99.
 
 Every number is a config key under `Bind`, and every patch is a no-op unless
 the crest is equipped.
@@ -280,7 +255,7 @@ Each attack has its own motion, in `VoidFx.cs`:
 | up slash | whips crossing over her head |
 | down attack | the crest's own - see below |
 | sprint attack | the crest's own - see below: a rising slash with a whip dragged up through it, then a dive |
-| charged attack | the crest's own - see below: Lost Lace's thorned whips thrown 7.5 units along the ground, striking three times |
+| charged attack | the crest's own - see below: two long tendrils thrown 7.5 units ahead, whipping while they are out, striking three times |
 
 Tendrils start at Hornet's needle hand, not her centre - rooted at her centre
 they came out of her forehead, since that is what leans into a swing. Which
@@ -356,17 +331,23 @@ animation libraries. `VoidDashAttack = false` keeps the Hunter's lunge.
 
 ### The charged attack
 
-The long reach: Lost Lace's own ground tendril attack
-(`LL_attack_tendrils_ground`), cut free of her body by
-`tools/make_void_reach.py` and thrown out of Hornet low along the ground -
-thorned whips that loop out 7.5 units and curl at the tip. The frames are
-drawn longer than they are tall (`LongReach`, `ChargeLoft`), which is what
-takes them from Lace's arm's length to this.
+Two long tendrils, and nothing else: plain black ribbons tapering to a point,
+thrown 7.5 units ahead of her (`LongReach`) and kept moving the whole time
+they are out. A wave runs down each from root to tip, the two cross and
+recross, the tips curl over, and then they are drawn back in (`LashTime`).
+
+They are not frames. Each is a strip of mesh laid along a line that
+`VoidLash.cs` works out afresh every step, so no two throws are alike. The
+line is built from its direction at each point, not its height, so the
+tendril keeps its length however it bends and reads as a whip being thrown
+about. It is stepped at the rate of the game's hand-drawn effects
+(`ChargeFps`) so it moves the way everything else on screen does;
+`LashWrithe` sets how much it moves.
 
 It strikes three times for 16 each on a full needle (`ChargeHits`,
 `ChargeHitDamage` = 16/21; 4, 7, 10, 13 on the way up), where the Hunter's
 is two damagers of 1.4 needles. The split is the game's own mechanism, lag
-hits: the first hit is the whips landing, and the rest are played out on the
+hits: the first hit is the tendrils landing, and the rest are played out on the
 enemy itself a moment apart (`ChargeHitGap`) whether or not it is still in
 reach - how the Architect's charged drill (0.55 + 3 x 0.5) and the Silk
 charge (2.75 + 3 x 0.25) are built. So anything hit at all takes all three.
@@ -437,15 +418,16 @@ so editing the art only needs the generator re-run, not a rebuild.
 
 | key | default | meaning |
 | --- | --- | --- |
-| `Crest / UnlockAllSlots` | `true` | Start with all nine sockets usable. Set `false` to start with five — both red, the centre skill, and one each of blue and yellow — and leave the four corner sockets locked, the way vanilla crests grow. |
+| `Crest / UnlockAllSlots` | `true` | Start with all seven sockets usable. Set `false` to start with three — the centre skill and the middle blue and yellow — and leave the four corner sockets locked, the way vanilla crests grow. |
+| `Visuals / CrestLife`, `CrestLifeSway` | `true`, `1` | The wisps of void that drift off the emblem on the Crest screen, and how much they move. |
 | `Swing / TendrilSwing` | `true` | Tendrils in place of the vanilla slash effects. |
 | `Swing / VoidPlunge` | `true` | The crest's own down attack. Off keeps the Hunter's dive. Applies on next launch. |
 | `Swing / PogoDrift`, `PogoBounceDrift` | `5`, `7` | How hard the down attack pushes Hornet forward when thrown and when it bounces. |
 | `Swing / TendrilThickness`, `TendrilFps`, `TendrilReach`, `TendrilRootHeight` | | Look of the tendrils. |
 | `Swing / VoidDroplets` | `true` | The void droplets. |
-| `Bind / BindSlow`, `DrinkSilk`, `DrinkRange`, `VoidWard` | `0.25`, `0.5`, `14`, `true` | How much longer the bind takes; silk for a void attack drunk mid-bind, as a share of the spool; how near the attack must be; whether void hits lose their two-mask rule. |
-| `Bind / FedHits`, `FedTime`, `FedDamage`, `FedDamageOther`, `UnvoidedDamage`, `FedReach`, `FedHaste` | `6`, `10`, `0.25`, `0.10`, `0.90`, `0.10`, `0.12` | The void-fed charge: hits, seconds, bonus against threaded enemies, bonus against everything else, the plain multiplier against un-threaded ordinary enemies, reach and swing speed. |
-| `Swing / LongReach`, `LongReachHeight`, `ChargeLoft`, `ChargeFps` | `7.5`, `2.2`, `1.5`, `18` | The charged attack: how far it reaches, how tall its hitbox is, how tall the whips are drawn, how fast they play. |
+| `Bind / BindSlow`, `BindWard`, `VoidWard` | `0.25`, `true`, `true` | How much longer the bind takes; whether a black-threaded enemy's hit mid-bind takes no masks; whether void hits lose their two-mask rule. |
+| `Bind / FedMaskTime`, `FedMaskTimeMultibinder`, `FedDamage`, `FedDamageOther`, `UnvoidedDamage`, `FedReach`, `FedHaste` | `2`, `2.7`, `0.25`, `0.10`, `0.90`, `0.10`, `0.12` | The void-fed charge: seconds a mask's void holds before letting go (and with the Multibinder), bonus against threaded enemies, bonus against everything else, the plain multiplier against un-threaded ordinary enemies, reach and swing speed. There is one hit per mask. |
+| `Swing / LongReach`, `LongReachHeight`, `LashTime`, `LashWrithe`, `ChargeFps` | `7.5`, `2.2`, `0.62`, `1`, `18` | The charged attack: how far its two tendrils reach, how tall its hitbox is, how long they are out, how much they move about, and how many times a second they change shape. |
 | `Swing / ChargeHits`, `ChargeHitDamage`, `ChargeHitGap` | `3`, `0.762`, `0.09` | The charged attack's damage: how many hits, each as a share of the needle's, and the seconds between them. Applies on next launch. |
 | `Swing / VoidDashAttack`, `DashRise`, `DashCarry`, `DashFollowWindow`, `DashRecoil`, `DashRecoilLift` | `true`, `0.5`, `40`, `0.3`, `1`, `0.25` | The crest's own sprint attack: on/off (next launch), how high against the Reaper's, how fast forward, how long the dive is on offer, and how hard she is thrown back off the enemy before it and how much height that gives her. |
 | `Swing / SwingTime`, `SwingRecovery`, `SwingCooldown`, `SlashLength`, `SlashWidth` | `0.31`, `0.11`, `0.36`, `1.09`, `0.86` | The needle swings: how long one lasts, how long she is held after it, the time between swings, and the slashes' reach and width against the Hunter's. Applies on next launch. |
