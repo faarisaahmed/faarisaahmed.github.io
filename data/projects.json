@@ -5,7 +5,7 @@
     "bio": "i like coding :)",
     "location": "New Jersey",
     "url": "https://github.com/faarisaahmed",
-    "followers": 11,
+    "followers": 12,
     "since": "2022-01-17T15:49:39Z"
   },
   "about": [
@@ -468,11 +468,11 @@
           "stars": 1,
           "forks": 0,
           "created": "2026-09-01T15:31:20Z",
-          "pushed": "2026-09-18T21:03:45Z",
+          "pushed": "2026-12-09T16:19:42Z",
           "branch": "main",
           "release": {
-            "tag": "v0.1.1",
-            "url": "https://github.com/faarisaahmed/Beastfly/releases/tag/v0.1.1"
+            "tag": "v0.2.0",
+            "url": "https://github.com/faarisaahmed/Beastfly/releases/tag/v0.2.0"
           },
           "readme": true,
           "shot": null
@@ -991,6 +991,26 @@
       "icon": "spark",
       "projects": [
         {
+          "name": "simple-portfolio",
+          "title": "simple-portfolio",
+          "tagline": "A simple HTML page meant to be a portfolio",
+          "description": "A simple HTML page meant to be a portfolio",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/simple-portfolio",
+          "live": "https://faarisaahmed.github.io/simple-portfolio/",
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "HTML",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-12-03T22:54:04Z",
+          "pushed": "2026-12-09T20:11:31Z",
+          "branch": "main",
+          "release": null,
+          "readme": true,
+          "shot": "/assets/shots/simple-portfolio.webp"
+        },
+        {
           "name": "sister-of-the-void",
           "title": "sister-of-the-void",
           "tagline": "Sister of the Void: a void crest for Hollow Knight: Silksong (BepInEx mod)",
@@ -1075,26 +1095,6 @@
           "release": null,
           "readme": true,
           "shot": null
-        },
-        {
-          "name": "simple-portfolio",
-          "title": "simple-portfolio",
-          "tagline": "A simple HTML page meant to be a portfolio",
-          "description": "A simple HTML page meant to be a portfolio",
-          "tags": [],
-          "url": "https://github.com/faarisaahmed/simple-portfolio",
-          "live": "https://faarisaahmed.github.io/simple-portfolio/",
-          "liveLabel": "Live site",
-          "links": [],
-          "language": "HTML",
-          "stars": 0,
-          "forks": 0,
-          "created": "2026-12-03T22:54:04Z",
-          "pushed": "2026-12-03T23:46:59Z",
-          "branch": "main",
-          "release": null,
-          "readme": true,
-          "shot": "/assets/shots/simple-portfolio.webp"
         },
         {
           "name": "dragon-flight-ue5",
