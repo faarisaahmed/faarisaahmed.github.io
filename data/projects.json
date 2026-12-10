@@ -461,21 +461,21 @@
             "CLI"
           ],
           "url": "https://github.com/faarisaahmed/Beastfly",
-          "live": null,
+          "live": "https://faarisaahmed.github.io/Beastfly/",
           "liveLabel": "Live site",
           "links": [],
           "language": "Python",
           "stars": 1,
           "forks": 0,
           "created": "2026-09-01T15:31:20Z",
-          "pushed": "2026-12-09T16:19:42Z",
+          "pushed": "2026-12-10T02:05:46Z",
           "branch": "main",
           "release": {
-            "tag": "v0.2.0",
-            "url": "https://github.com/faarisaahmed/Beastfly/releases/tag/v0.2.0"
+            "tag": "v0.2.2",
+            "url": "https://github.com/faarisaahmed/Beastfly/releases/tag/v0.2.2"
           },
           "readme": true,
-          "shot": null
+          "shot": "/assets/shots/Beastfly.webp"
         },
         {
           "name": "SilksongPantheons",
@@ -990,6 +990,26 @@
       "accent": "#c9ced6",
       "icon": "spark",
       "projects": [
+        {
+          "name": "homebrew-tap",
+          "title": "homebrew-tap",
+          "tagline": "Homebrew formulae for Beastfly, the Silksong mod manager",
+          "description": "Homebrew formulae for Beastfly, the Silksong mod manager",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/homebrew-tap",
+          "live": null,
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "Ruby",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-12-10T01:37:57Z",
+          "pushed": "2026-12-10T01:38:57Z",
+          "branch": "main",
+          "release": null,
+          "readme": true,
+          "shot": null
+        },
         {
           "name": "simple-portfolio",
           "title": "simple-portfolio",
