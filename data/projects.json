@@ -525,81 +525,6 @@
           "shot": null
         },
         {
-          "name": "GauntletMod",
-          "title": "Gauntlet Mod",
-          "tagline": "Build your own custom enemy gauntlets",
-          "description": "A mod for Hollow Knight: Silksong that allows custom gauntlet creation.",
-          "tags": [
-            "Gameplay"
-          ],
-          "url": "https://github.com/faarisaahmed/GauntletMod",
-          "live": null,
-          "liveLabel": "Live site",
-          "links": [],
-          "language": "C#",
-          "stars": 0,
-          "forks": 0,
-          "created": "2026-08-22T11:23:01Z",
-          "pushed": "2026-09-18T21:03:37Z",
-          "branch": "main",
-          "release": {
-            "tag": "v1.0.0",
-            "url": "https://github.com/faarisaahmed/GauntletMod/releases/tag/v1.0.0"
-          },
-          "readme": true,
-          "shot": null
-        },
-        {
-          "name": "silksong-spawn-enemy-on-hit",
-          "title": "Spawn Enemy on Hit",
-          "tagline": "Every hit you take summons an enemy you've already met",
-          "description": "Silksong challenge mod: every hit summons an enemy you have already met, so the more of Pharloom you explore the deadlier your own mistakes become.",
-          "tags": [
-            "Challenge"
-          ],
-          "url": "https://github.com/faarisaahmed/silksong-spawn-enemy-on-hit",
-          "live": null,
-          "liveLabel": "Live site",
-          "links": [],
-          "language": "C#",
-          "stars": 0,
-          "forks": 0,
-          "created": "2026-09-16T22:21:28Z",
-          "pushed": "2026-09-18T21:11:40Z",
-          "branch": "main",
-          "release": {
-            "tag": "v1.0.1",
-            "url": "https://github.com/faarisaahmed/silksong-spawn-enemy-on-hit/releases/tag/v1.0.1"
-          },
-          "readme": true,
-          "shot": null
-        },
-        {
-          "name": "SSMPEnemySync",
-          "title": "SSMP Enemy Sync",
-          "tagline": "Shared enemies for Silksong multiplayer: one enemy, one health pool, bosses included",
-          "description": "SSMP addon that makes Silksong enemies shared between both players: one enemy, one health pool, hit by either player. Bosses included.",
-          "tags": [
-            "Multiplayer"
-          ],
-          "url": "https://github.com/faarisaahmed/SSMPEnemySync",
-          "live": null,
-          "liveLabel": "Live site",
-          "links": [],
-          "language": "C#",
-          "stars": 0,
-          "forks": 0,
-          "created": "2026-09-13T16:23:19Z",
-          "pushed": "2026-09-18T21:11:43Z",
-          "branch": "main",
-          "release": {
-            "tag": "v0.1.0",
-            "url": "https://github.com/faarisaahmed/SSMPEnemySync/releases/tag/v0.1.0"
-          },
-          "readme": true,
-          "shot": null
-        },
-        {
           "name": "ssmp-enemy-puppet",
           "title": "SSMP Enemy Puppet",
           "tagline": "Both players take control of enemies and fight each other with them",
@@ -1004,11 +929,11 @@
           "stars": 0,
           "forks": 0,
           "created": "2026-12-02T12:00:25Z",
-          "pushed": "2026-12-17T00:03:51Z",
+          "pushed": "2026-12-17T20:07:26Z",
           "branch": "main",
           "release": {
-            "tag": "v0.6.2",
-            "url": "https://github.com/faarisaahmed/sister-of-the-void/releases/tag/v0.6.2"
+            "tag": "v0.6.3",
+            "url": "https://github.com/faarisaahmed/sister-of-the-void/releases/tag/v0.6.3"
           },
           "readme": true,
           "shot": null
