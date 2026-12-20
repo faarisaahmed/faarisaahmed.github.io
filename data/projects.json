@@ -916,6 +916,26 @@
       "icon": "spark",
       "projects": [
         {
+          "name": "file-organize",
+          "title": "file-organize",
+          "tagline": "Local-first file organizer with powerful content search (text in photos and videos, speech-to-text, many formats). Private by design.",
+          "description": "Local-first file organizer with powerful content search (text in photos and videos, speech-to-text, many formats). Private by design.",
+          "tags": [],
+          "url": "https://github.com/faarisaahmed/file-organize",
+          "live": "https://faarisaahmed.github.io/file-organize/",
+          "liveLabel": "Live site",
+          "links": [],
+          "language": "JavaScript",
+          "stars": 0,
+          "forks": 0,
+          "created": "2026-12-19T23:47:13Z",
+          "pushed": "2026-12-20T12:26:09Z",
+          "branch": "main",
+          "release": null,
+          "readme": true,
+          "shot": "/assets/shots/file-organize.webp"
+        },
+        {
           "name": "sister-of-the-void",
           "title": "sister-of-the-void",
           "tagline": "Sister of the Void: a void crest for Hollow Knight: Silksong (BepInEx mod)",
