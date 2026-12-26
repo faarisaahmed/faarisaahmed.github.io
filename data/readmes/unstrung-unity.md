@@ -6,9 +6,33 @@ A hand-drawn 2D metroidvania about Bead, a small ball of red thread, made in Uni
 
 19 areas, over 300 rooms and 33 bosses. Powers are won from bosses, and the thread is your weapon, your rope and your health.
 
-## Run it
+## Download
 
-Open the folder in Unity 6000.0.50f1 and press Play, or use the menu item **Unstrung > Build Mac app** to build `Build/UNSTRUNG.app`.
+### [Mac: UNSTRUNG-Mac.dmg](https://github.com/faarisaahmed/unstrung-unity/releases/latest/download/UNSTRUNG-Mac.dmg)
+
+Open it and drag UNSTRUNG onto Applications. Works on Apple chips and Intel.
+
+The first time, your Mac will say it can't check the game for malware, because I don't pay for an Apple developer account. Press **Done**, open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. You only do this once.
+
+### [Windows: UNSTRUNG-Windows-Setup.exe](https://github.com/faarisaahmed/unstrung-unity/releases/latest/download/UNSTRUNG-Windows-Setup.exe)
+
+Open it and click through. Needs 64-bit Windows 10 or 11.
+
+If a blue "Windows protected your PC" box appears, press **More info**, then **Run anyway**. It appears because the installer isn't signed.
+
+To update, download again and install over the old one. Your saves are kept.
+
+## Soundtrack
+
+<img src="docs/soundtrack.jpg" width="320" alt="Soundtrack cover">
+
+44 tracks, a little over two hours, with the cover, names and credits inside every file.
+
+### [Download the soundtrack](https://github.com/faarisaahmed/unstrung-unity/releases/download/soundtrack/UNSTRUNG-Soundtrack.zip)
+
+To add it to Apple Music on a Mac, open the zip, then in Music choose **File > Import** and pick the folder. There is also a [lossless version](https://github.com/faarisaahmed/unstrung-unity/releases/download/soundtrack/UNSTRUNG-Soundtrack-Lossless.zip) (1.5 GB).
+
+## Controls
 
 | Action | Keyboard | Gamepad |
 |---|---|---|
@@ -24,6 +48,10 @@ Open the folder in Unity 6000.0.50f1 and press Play, or use the menu item **Unst
 
 Dash, Backstitch and the other abilities have to be earned first.
 
+## Build it yourself
+
+Open the folder in Unity 6000.0.50f1 and press Play, or use the menu item **Unstrung > Build Mac app** to build `Build/UNSTRUNG.app`. `tools/release/release.sh` makes the two downloads.
+
 ## Where things are
 
 - `Assets/Unstrung/Scripts`: the game
@@ -34,7 +62,8 @@ Dash, Backstitch and the other abilities have to be earned first.
 
 Music is rendered from these recordings (the sample libraries themselves are not in this repo):
 
-- TinySOL 6.0 by C. E. Cella, D. Ghisi, V. Lostanlen, F. Lévy, J. Fineberg and Y. Maresz, recorded at Ircam ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Zenodo](https://zenodo.org/records/3685367)); played, slurred, given vibrato and mixed
+- TinySOL 6.0 by C. E. Cella, D. Ghisi, V. Lostanlen, F. Lévy, J. Fineberg and Y. Maresz, recorded at Ircam ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Zenodo](https://zenodo.org/records/3685367)); played, given vibrato and mixed
+- VocalSet by J. Wilkins, P. Seetharaman, A. Wahl and B. Pardo, solo singers ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Zenodo](https://zenodo.org/records/1193957)); cut into notes, tuned, lengthened and mixed
 - Sonatina Symphonic Orchestra by Mattias Westlund, maintained by Peter Eastman (CC Sampling Plus 1.0)
 - Etherealwinds Harp II: Community Edition by Versilian Studios (CC BY 4.0)
 - VSCO 2 Community Edition and VCSL by Versilian Studios and Ivy Audio

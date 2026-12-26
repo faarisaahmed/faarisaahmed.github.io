@@ -10,19 +10,23 @@ tested). Farplay is not affiliated with Nintendo.
 - **Controls**: play with your phone's touchscreen, a Bluetooth or USB controller connected to your phone or laptop,
   or a keyboard. They go to your Mac, then to a Raspberry Pi (3, 4, 5 or Zero 2 W) that pretends to be a Pro
   Controller over Bluetooth ([Farplay Pad](pad/README.md)).
-- **Private**: end-to-end encrypted between your own devices, signed in with passkeys. No account, no server of ours
-  in the middle.
+- **Private**: only your own devices can unlock the stream, and only your passkeys get in. No account, and nothing of
+  ours in the middle.
+
+The keyboard comes with layouts for Hollow Knight, Silksong, both Switch Zeldas, Mario Kart 8 Deluxe, Super Mario
+Odyssey, Smash, Splatoon 3, Pokémon Scarlet and Violet, and Animal Crossing. Each one works with W A S D or the arrow
+keys. Pick a game in the bar; click a key in the Controls panel to change it, or add layouts of your own. Your changes
+stay in that browser. On a phone, the game you pick also puts its own words on the buttons.
 
 ## Install
 
-On your Mac (macOS 13.5 or later), in Terminal:
+The Mac needs macOS 13.5 or newer. Give its Terminal this:
 
 ```
 curl -fsSL https://faarisaahmed.github.io/farplay/install.sh | bash
 ```
 
-Farplay opens its Setup page and walks you through the rest: the capture card, the Raspberry Pi, and pairing your
-phone. Then open **https://faarisaahmed.github.io/farplay** on your phone and press Play.
+A Setup page comes up in your browser and takes it step by step from there: capture card, Raspberry Pi, phone. Then open **https://faarisaahmed.github.io/farplay** on your phone and press Play.
 
 ## What's here
 
@@ -35,4 +39,4 @@ phone. Then open **https://faarisaahmed.github.io/farplay** on your phone and pr
 | `relay/` | The relay Worker (farplay.helloimthesigma.workers.dev): for networks that block direct connections, and a second copy of the website |
 | `docs/` | `PROTOCOL.md` (Mac ⇄ viewer), `PAD-PROTOCOL.md` (Mac ⇄ Pi), `DEVELOPMENT.md` |
 
-Free and open source under the Apache License 2.0.
+Licensed under [Apache 2.0](LICENSE); [THIRD_PARTY.md](THIRD_PARTY.md) credits the work Farplay builds on.
