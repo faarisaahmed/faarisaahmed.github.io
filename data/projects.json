@@ -378,10 +378,10 @@
           "liveLabel": "Live site",
           "links": [],
           "language": "HTML",
-          "stars": 3,
+          "stars": 4,
           "forks": 1,
           "created": "2026-10-24T19:57:47Z",
-          "pushed": "2026-12-25T22:23:17Z",
+          "pushed": "2026-12-26T19:28:22Z",
           "branch": "main",
           "release": null,
           "readme": true,
@@ -929,11 +929,11 @@
           "stars": 0,
           "forks": 0,
           "created": "2026-12-24T21:12:50Z",
-          "pushed": "2026-12-26T12:39:07Z",
+          "pushed": "2026-12-27T03:45:09Z",
           "branch": "main",
           "release": {
-            "tag": "v1.0",
-            "url": "https://github.com/faarisaahmed/unstrung-unity/releases/tag/v1.0"
+            "tag": "v1.3",
+            "url": "https://github.com/faarisaahmed/unstrung-unity/releases/tag/v1.3"
           },
           "readme": true,
           "shot": null
