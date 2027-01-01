@@ -13,8 +13,8 @@ and waking up clears any rooms that were open, since rooms only ever live
 in memory.
 
 Nothing is loaded from the internet at runtime: the Socket.IO client is
-vendored in `static/vendor/` and the design uses system fonts. That way the
-game works on a Wi-Fi network with no upstream connection.
+vendored in `static/vendor/` and the one font (Archivo, open licence) is in
+`static/fonts/`. That way the game works on a Wi-Fi network with no upstream connection.
 
 ## The rules
 
@@ -27,6 +27,11 @@ middle of the house.
 2. Everybody else scatters and hides. Anyone still loitering within
    `NO_HIDE_RADIUS` of the base when the count ends is moved out to a
    proper hiding spot — camping the base is not hiding.
+   Home then stays **locked** for `HOME_LOCK_SECONDS`. Without that, the
+   best place to hide was one step outside the circle: every spot in the
+   house is a second or two's sprint from home, and the seeker had barely
+   opened their eyes before people were safe. Both the lock and the circle
+   are numbers in `config.py`; a lock of 0 turns it off.
 3. The seeker hunts. Touching a hider **freezes** them where they stand.
 4. A hider who is still free **thaws** a frozen team-mate by running
    into them — contact, no waiting. Somebody stood on the base cannot,
@@ -55,7 +60,7 @@ rotates.
 ### Who is it
 
 Being the seeker used to be something that happened to you. In the lobby
-anyone can put their hand up — **I'll be the seeker** — and the room can
+anyone can put their hand up — **I want to be the seeker** — and the room can
 see who has. If anybody asked, the round draws from them and nobody
 else; wanting the job is the best reason to have it, and it beats the
 rotation outright, so somebody who volunteers two rounds running is
@@ -63,7 +68,7 @@ asking rather than being landed with it. If nobody asked it is an even
 draw among everybody, minus whoever had it last round when there is
 somebody else to pick.
 
-The host can also remove a player, with the × on their row. That is
+The host can also remove a player, with the × on their square. That is
 host-only and checked on the server, and the host cannot remove
 themselves — leaving is what the Leave button is for, and doing it here
 would hand the room to somebody by accident. A round that loses the
@@ -92,7 +97,9 @@ want a chase rather than a search.
 every direction, and the seeker trades that circle for a torch: narrower,
 but reaching most of the way down a corridor and pointing only where they
 last moved. That trade is the mode — a seeker who sees further than
-anybody can still be walked around behind.
+anybody can still be walked around behind. The beam swings round after
+the keys rather than snapping to them (`aim.js`), and the angle on the
+screen is the angle the server is told, so what is lit is what is seen.
 
 **Sardines.** Backwards. One player hides and the whole room goes
 looking; find them and you squeeze in and hide too, so the wardrobe fills
@@ -106,22 +113,32 @@ mode is a dict rather than another branch threaded through the round.
 
 ### The house
 
-Twelve rooms around a corridor spine, with the base in the hall at the
-centre: living room, kitchen, study, bedroom with an ensuite and a
-walk-in closet, dining room, laundry with a cellar off it, games room,
-kids' room, playroom. Rooms differ in size and shape on purpose — a
-grid of identical boxes is a maze, not a house.
+A manor: nineteen rooms and two passages round a pillared great hall with
+home in the middle of it. No two neighbouring rooms are the same shape,
+each has a floor and a colour of its own, and every one has at least two
+ways out, so being cornered is something the seeker did rather than
+something the architecture did. The pillars are real walls. They stop
+sight and throw shadows, and they are all there is to dodge behind next
+to home.
 
-Floors are wood, tile, carpet or concrete and are drawn as such, walls
-cast a shadow, doorways get a threshold, and the windows throw
-moonlight across the floor. Some of that is atmosphere, but the floor
-materials and the light do real work: they are how you tell which room
-you have run into when you can only see a few metres.
+Anything you can hide in has a teal edge, and nothing else does.
+
+To change the house, edit the rooms, doors and furniture in
+`backend/tools/build_house.py` and run it. The walls are worked out from
+what is left over, and `test_maps.py` checks that the result can be
+played: every room and hiding place reachable, no doorway blocked, no
+dead ends.
+
+None of the building moves, so the browser paints it once into tiles and
+copies them each frame, which is how it can have floorboards and lamps in
+it and still run at sixty frames a second on a phone. Every screen shows
+the same stretch of house across its short side, so a bigger monitor does
+not see a seeker coming any sooner.
 
 ### Shouting
 
 Sound is the one thing in this house that goes through walls. **Y**, or
-the yellow **Y** button on a phone, makes a noise; everybody within
+the yellow **Shout** button on a phone, makes a noise; everybody within
 `SHOUT_HEAR_RADIUS` hears it, walls or no walls. That is how you say
 "clear", or "I am frozen behind the sofa and could use a hand", to
 somebody you cannot see — and it costs exactly what it should, because
@@ -145,9 +162,18 @@ is what your square is painted in.
 That took the fill, so the *round* — which side you are on, whether you
 are frozen, whether you are stood on home — moved to a thick ring around
 the square. It has to be readable in a fraction of a second at the edge
-of the light, and a ring is: rose for a seeker, pale for frozen, green
+of the light, and a ring is: red for a seeker, pale for frozen, teal
 for home. The pool is kept clear of those three colours on purpose, so a
 personal choice can never be mistaken for a rule.
+
+### The look
+
+An architect's model at night: graphite, hairlines, one typeface. The
+building is toned down to near grey when it is painted (`grade` in
+`house.js`) so that colour is left for what matters: players, home, and
+the teal edge on anything you can hide in. Emoji are players' faces and
+nothing else. The front page draws the real map file in the same style,
+lit by somebody walking round it with a torch (`js/model.js`).
 
 ### Not every mode has a base
 
@@ -174,8 +200,8 @@ rounded to a few degrees and one of three words for distance — exactly
 what your screen is handed — and walks towards its guess. It moves a
 shade slower than a person, with a sprint that runs out. What it *does*
 get is the floor plan: it routes door by door through the room graph
-(`maps.route`), which is what stops it walking into walls and stands in
-for what a human picks up after two rounds.
+(`maps.route`) and round the furniture in between (`maps.path`), which
+stands in for what a human picks up after two rounds.
 
 Seeking, it chases anybody in sight and otherwise works through the
 hiding places nearest-first until it has looked in all of them, then
@@ -278,9 +304,11 @@ the two things that will silently ruin a deployment if you change the
 start command (one worker, and a websocket-capable one).
 
 Playing across the internet rather than a room does change the game
-slightly: remote players are eased towards the last position the server
-sent rather than snapped to it, which costs about 80ms of lag and buys
-motion that does not stutter.
+slightly. Every position carries the moment the server sent it, and
+other people are played back a beat behind at the pace they actually
+moved (`interpolation.js`), so uneven packets do not turn into a player
+who surges and stalls. The beat adapts to the connection, between 70 and
+220ms. Your own movement never waits for the server.
 
 ## Tests
 
@@ -318,15 +346,16 @@ look up existing in the page they run on.
    with its 4-digit code.
 2. **Lobby** (`/room_page`) — four tabs, because the lobby used to be
    eight cards stacked down a phone screen and the thing you had come
-   back for was always three scrolls away. **Room** is who is here, your
-   emoji and colour, whether you want to be the seeker, and the bots.
+   back for was always three scrolls away. **Players** is who is here,
+   your emoji and colour, whether you want to be the seeker, and the
+   bots. **Invite** shares a link with the room code already in it.
    **Mode** is the mode. **How to play** is the rules and the controls.
    **Chat** is chat, with a mark on the tab when there is something you
    have not read. The start button sits outside all of them, since
    whichever tab you are on, the round is what you are there for.
 3. **Game** (`/game_page`) — WASD/arrows to move, Shift to run, Y to
-   shout; or the joystick and the labelled **B** and **Y** buttons on
-   touch devices. The keys stay on screen for the whole round and the
+   shout, M to mute and Escape for the menu; a thumb anywhere on the left
+   and the **Run** and **Shout** buttons on touch devices; or a gamepad. The keys stay on screen for the whole round and the
    thumb pads say what they do, because a control nobody finds is not a
    mechanic. The HUD tells you your role, what you should be doing about
    it, and how the round stands. While the room gathers and the count
@@ -373,12 +402,20 @@ backend/
   static/
     css/            style.css (tokens + shared components), game.css
     vendor/         Socket.IO client, served locally rather than from a CDN
-    js/             session.js, api.js, home.js, lobby.js
-    js/game/        config, input, map_loader, physics, network, round,
-                    stamina, shouts, renderer, minimap, hud, and main.js
-                    which ties them together
+    fonts/          Archivo, and its licence
+    js/             session.js, api.js, connect.js, home.js, model.js,
+                    lobby.js
+    js/game/        main.js, which ties together:
+                      playing   input, aim, physics, stamina, config, settings
+                      the round network, interpolation, round, happenings,
+                                shouts, relocation
+                      drawing   renderer, house, furniture, light,
+                                characters, effects, minimap, hud
+                      sound     audio (synthesised; there are no files)
     maps/           Map definitions as JSON: rooms, walls, doorways,
                     windows, furniture, base zones, spawn points
+  tools/            build_house.py: the plan of the house, and what turns
+                    it into map JSON
   templates/        Jinja templates (base.html holds shared <head>)
   tests/            pytest suite
 scripts/share.sh    Start the game behind a public tunnel

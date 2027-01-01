@@ -60,6 +60,8 @@ In the app, under Settings:
 - **Font:** iPhone fonts for the whole app or only for chats, with text size and thickness.
 - **Bottom menu:** choose the pages, their order, icons and names, and a normal or floating menu.
 - **Nicknames:** your own name, emoji, color or photo for anyone. Only you see them.
+- **Widgets:** two, four or eight people you pick, one person, a list of chats, an unread count (also for the Lock Screen) and shortcuts. They show names, photos and counts; message text only if you turn it on. Locked chats never appear. Needs iOS 17, and a build from Xcode with a paid developer account.
+- **Colors:** pick one of 12 colors and everything gets a matching shade, in light and dark. Sliders for vibrancy, bubble strength and background tint, or set each color yourself.
 - **Look:** ready-made themes, your own colors for light and dark, wallpapers (patterns or a photo), bubble shape and spacing, 8 app icons. Save themes and share them as a code.
 - **Chat list:** photo size, previews, filters, your own lists of chats, swipe actions.
 - **Chatting and gestures:** quick reactions, double-tap, return key, buttons, tabs.
@@ -104,6 +106,8 @@ What this can't do: while Relay runs, malware on your Mac account can read your 
 
 A Mac can't be the main device, only a linked one. The account has to stay registered in WhatsApp on a phone, or on an iPad where WhatsApp offers that. If your iPhone can't run WhatsApp any more, move the number to another device, such as a spare Android phone, then link this Mac to it. Open WhatsApp there every week or so to keep the link alive.
 
+Before you move the number, run `./relay.sh save` with WhatsApp open on the old phone. WhatsApp's servers keep photos and videos for only about 30 days, and after that only the main phone can send them again. This copies them all to the Mac, with any older messages the phone still has.
+
 If WhatsApp says your iPhone needs an iOS update, take it seriously: old versions are being attacked through websites, and an attacker could read Relay too.
 
 ## Limits
@@ -127,5 +131,6 @@ If WhatsApp says your iPhone needs an iOS update, take it seriously: old version
     ios/preview.sh /tmp/relay/app                                             # the iPhone app for the simulator, with its checks
     (cd server && go build -tags sqlite_fts5 -o /tmp/relay/relay .)
     ios/check.sh /tmp/relay groups flow,custom updates calls more fourth offline safety   # runs them; needs Xcode
+    ios/taps.sh /tmp/relay                                                     # taps through it like a person would, widgets included
 
 After adding a Swift file, regenerate the project with XcodeGen (`cd ios && xcodegen`).
