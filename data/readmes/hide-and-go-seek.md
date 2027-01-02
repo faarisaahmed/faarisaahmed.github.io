@@ -3,7 +3,7 @@
 **[Play it](https://hide-and-go-seek.onrender.com)** ·
 [About](https://faarisaahmed.github.io/hide-and-go-seek/)
 
-A browser-based multiplayer hide-and-seek game, played over a house. Flask
+A browser-based multiplayer hide-and-seek game, played over five maps. Flask
 + Socket.IO on the server, plain HTML/CSS/Canvas on the client — no build
 step required.
 
@@ -111,23 +111,40 @@ conceals, how far anyone sees, how long the hunt runs. `game.py` reads
 those answers rather than reaching for `config.py` directly, so adding a
 mode is a dict rather than another branch threaded through the round.
 
-### The house
+### The maps
 
-A manor: nineteen rooms and two passages round a pillared great hall with
-home in the middle of it. No two neighbouring rooms are the same shape,
-each has a floor and a colour of its own, and every one has at least two
-ways out, so being cornered is something the seeker did rather than
-something the architecture did. The pillars are real walls. They stop
-sight and throw shadows, and they are all there is to dodge behind next
-to home.
+Five places, each with its own shape and one trick of its own:
 
-Anything you can hide in has a teal edge, and nothing else does.
+| Map | The trick |
+| --- | --- |
+| **The Manor** | None. Nineteen rooms round a pillared hall, and the furniture. |
+| **Starship Meridian** | Transporter pads. Step on one and you come out at its twin. |
+| **Polar Station** | Sheet ice. Fast to cross, and you cannot stop or turn on it. |
+| **Night Museum** | Laser tripwires. Cross a lit one and everybody is shown where. |
+| **Terminal Nine** | Moving walkways. Quick one way, hard work the other. |
 
-To change the house, edit the rooms, doors and furniture in
-`backend/tools/build_house.py` and run it. The walls are worked out from
-what is left over, and `test_maps.py` checks that the result can be
-played: every room and hiding place reachable, no doorway blocked, no
-dead ends.
+Everybody votes in the lobby's **Map** tab, or from the results card
+between rounds. Most votes wins and a tie is drawn. **Random every time**
+is on the ballot like any other, and is what happens if nobody votes; it
+never deals the same place twice running.
+
+The tricks are the same for both sides, bots included. The server decides
+when a laser has been tripped, because that tells people something; pads,
+ice and walkways only move the player who is on them, so they live with
+the rest of the movement on the client.
+
+Every room on every map has at least two ways out, so being cornered is
+something the seeker did rather than something the architecture did.
+Pillars are real walls: they stop sight and throw shadows. Anything you
+can hide in has a teal edge, and nothing else does.
+
+To change a map, edit its plan in `backend/tools/` and run
+`python3 backend/tools/build_maps.py`. The walls are worked out from what
+is left over, and the tests check that the result can be played: every
+room and hiding place reachable, no doorway blocked, no dead ends, and no
+gap between two things that looks wide enough to walk through and is not.
+A new map needs a plan, a line in `build_maps.py`, a line in `MAPS` in
+`config.py`, and a theme in `js/game/themes.js`.
 
 None of the building moves, so the browser paints it once into tiles and
 copies them each frame, which is how it can have floorboards and lamps in
@@ -169,11 +186,14 @@ personal choice can never be mistaken for a rule.
 ### The look
 
 An architect's model at night: graphite, hairlines, one typeface. The
-building is toned down to near grey when it is painted (`grade` in
-`house.js`) so that colour is left for what matters: players, home, and
+building is toned down when it is painted (`grade` in `themes.js`, one
+per map) so that colour is left for what matters: players, home, and
 the teal edge on anything you can hide in. Emoji are players' faces and
-nothing else. The front page draws the real map file in the same style,
-lit by somebody walking round it with a torch (`js/model.js`).
+nothing else. The front page draws the manor's real map file in the same
+style, lit by a seeker going round it, and the others show only where that
+light finds them (`js/model.js`). It is drawn with WebGL so that every pixel works out its
+own light smoothly and nothing flickers as the light goes past; without
+WebGL the page simply has no model.
 
 ### Not every mode has a base
 
@@ -197,8 +217,8 @@ insisting on. A bot sees through `game.can_see`, so a wall stops it
 looking into the next room, a wardrobe conceals a hider from it, and in
 Blackout it only sees down its own torch. It hears a shout as a bearing
 rounded to a few degrees and one of three words for distance — exactly
-what your screen is handed — and walks towards its guess. It moves a
-shade slower than a person, with a sprint that runs out. What it *does*
+what your screen is handed — and walks towards its guess. It is never
+quicker than a person, and its sprint runs out. What it *does*
 get is the floor plan: it routes door by door through the room graph
 (`maps.route`) and round the furniture in between (`maps.path`), which
 stands in for what a human picks up after two rounds.
@@ -207,9 +227,14 @@ Seeking, it chases anybody in sight and otherwise works through the
 hiding places nearest-first until it has looked in all of them, then
 starts again. Hiding, it gets clear of the base, keeps moving to a
 different room every few seconds, runs from a seeker it can see rather
-than towards home through them, goes to thaw a frozen team-mate when it
-hears one, and breaks for the base once its nerve runs out — a number
-rolled per bot, so a houseful of them does not act as one animal.
+than towards home through them, and breaks for the base once its nerve
+runs out — a number rolled per bot, so a houseful of them does not act as
+one animal — or as soon as a person is stood there waiting.
+
+A frozen team-mate comes before all of that. Everybody's screen says who
+is frozen, so a bot knows that much; where they are it has to have seen or
+heard, and if it has not, it goes through the house until it finds them.
+Two go at most, and if it is you, the first one says it is on the way.
 
 The moving-on matters more than any of the rest. The version of this that
 nobody wants is a bot that finds a bush and sits in it for four minutes,
@@ -217,6 +242,11 @@ and the first working version was exactly that: it planned a route and
 threw it away a third of a second later, so it got about a hundred pixels
 per outing. `test_bots.py` measures the distance now, precisely because
 that failure is invisible unless you do.
+
+A frozen one calls for help at once and then less and less often, and they
+take turns, so a few of them together are not a smoke alarm. Their names
+are a word and a number (`_NAMES` in `bots.py`), no two alike, and always
+handed out in the same order so that you get to know them.
 
 ### The minimap
 
@@ -329,7 +359,8 @@ same spot, and somebody standing behind a Blackout seeker is unseen until
 the seeker turns round. A single-sided assertion there would pass just as
 happily if the two players were simply too far apart.
 
-`test_maps.py` treats the house as something that has to be *playable*: it
+`test_places.py` covers the vote and each map's trick. `test_maps.py`
+treats every map as something that has to be *playable*: it
 flood-fills from the base with a player-sized box to prove every room and
 every hiding spot can be walked to, which is what catches a sideboard
 parked across a doorway. It also checks no hiding spot sits inside the
@@ -344,12 +375,13 @@ look up existing in the page they run on.
 
 1. **Home** (`/`) — enter a display name, then create a room or join one
    with its 4-digit code.
-2. **Lobby** (`/room_page`) — four tabs, because the lobby used to be
+2. **Lobby** (`/room_page`) — five tabs, because the lobby used to be
    eight cards stacked down a phone screen and the thing you had come
    back for was always three scrolls away. **Players** is who is here,
    your emoji and colour, whether you want to be the seeker, and the
    bots. **Invite** shares a link with the room code already in it.
-   **Mode** is the mode. **How to play** is the rules and the controls.
+   **Mode** is the mode. **Map** is the vote on where to play. **Rules**
+   is the rules and the controls.
    **Chat** is chat, with a mark on the tab when there is something you
    have not read. The start button sits outside all of them, since
    whichever tab you are on, the round is what you are there for.
@@ -404,18 +436,22 @@ backend/
     vendor/         Socket.IO client, served locally rather than from a CDN
     fonts/          Archivo, and its licence
     js/             session.js, api.js, connect.js, home.js, model.js,
-                    lobby.js
+                    lobby.js, maps.js
     js/game/        main.js, which ties together:
                       playing   input, aim, physics, stamina, config, settings
                       the round network, interpolation, round, happenings,
-                                shouts, relocation
-                      drawing   renderer, house, furniture, light,
-                                characters, effects, minimap, hud
+                                shouts, relocation, alarms, ballot
+                      the maps  map_loader, themes, floors, walls,
+                                backdrops, gimmicks, house, furniture,
+                                props_*, brush
+                      drawing   renderer, light, characters, effects,
+                                minimap, hud
                       sound     audio (synthesised; there are no files)
     maps/           Map definitions as JSON: rooms, walls, doorways,
-                    windows, furniture, base zones, spawn points
-  tools/            build_house.py: the plan of the house, and what turns
-                    it into map JSON
+                    windows, furniture, base zones, spawn points, and
+                    any pads, lasers and belts
+  tools/            A plan for each map, and build_maps.py, which turns
+                    them into map JSON
   templates/        Jinja templates (base.html holds shared <head>)
   tests/            pytest suite
 scripts/share.sh    Start the game behind a public tunnel
